@@ -1,7 +1,12 @@
+
 const bcrypt = require('bcryptjs');
 const { pool } = require('../db');
 const { ROLE_DASHBOARD_MAP } = require('../middleware/auth');
-const { cleanText, isValidEmail, validateRegistrationPayload } = require('../middleware/validation');
+const {
+  cleanText,
+  isValidEmail,
+  validateRegistrationPayload
+} = require('../middleware/validation');
 
 function sanitizeUser(row) {
   return {
@@ -28,8 +33,10 @@ function saveSession(req, userId, role) {
   return new Promise((resolve, reject) => {
     req.session.regenerate((regenErr) => {
       if (regenErr) return reject(regenErr);
+
       req.session.userId = userId;
       req.session.role = role;
+
       req.session.save((saveErr) => {
         if (saveErr) return reject(saveErr);
         return resolve();
@@ -38,14 +45,24 @@ function saveSession(req, userId, role) {
   });
 }
 
+// REGISTER
 async function register(req, res, next) {
   try {
-    const { error, data } = validateRegistrationPayload(req.body);
+    const { error, data } =
+      validateRegistrationPayload(req.body);
+
     if (error) {
-      return res.status(400).json({ success: false, message: error });
+      return res.status(400).json({
+        success: false,
+        message: error
+      });
     }
 
-    const [existing] = await pool.query('SELECT id FROM users WHERE email = ?', [data.email]);
+    const [existing] = await pool.query(
+      'SELECT id FROM users WHERE email = ?',
+      [data.email]
+    );
+
     if (existing.length > 0) {
       return res.status(409).json({
         success: false,
@@ -53,13 +70,17 @@ async function register(req, res, next) {
       });
     }
 
-    const passwordHash = await bcrypt.hash(data.password, 12);
+    const passwordHash = await bcrypt.hash(
+      data.password, 12
+    );
 
     const [result] = await pool.query(
       `INSERT INTO users (
-        full_name, email, password_hash, role, phone, organization_name,
-        donor_type, ngo_registration_no, address, city, village_town,
-        district, state, pin_code, is_active
+        full_name, email, password_hash, role, phone,
+        organization_name, donor_type,
+        ngo_registration_no, address, city,
+        village_town, district, state, pin_code,
+        is_active
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)`,
       [
         data.full_name,
@@ -79,10 +100,16 @@ async function register(req, res, next) {
       ]
     );
 
-    const [createdRows] = await pool.query('SELECT * FROM users WHERE id = ?', [result.insertId]);
+    const [createdRows] = await pool.query(
+      'SELECT * FROM users WHERE id = ?',
+      [result.insertId]
+    );
+
     const user = sanitizeUser(createdRows[0]);
 
     await saveSession(req, user.id, user.role);
+
+    res.setHeader('Cache-Control', 'no-store');
 
     return res.status(201).json({
       success: true,
@@ -92,6 +119,7 @@ async function register(req, res, next) {
         redirectTo: ROLE_DASHBOARD_MAP[user.role]
       }
     });
+
   } catch (err) {
     if (err.code === 'ER_DUP_ENTRY') {
       return res.status(409).json({
@@ -99,14 +127,22 @@ async function register(req, res, next) {
         message: 'An account with this email address already exists.'
       });
     }
+
     return next(err);
   }
 }
 
+// LOGIN
 async function login(req, res, next) {
   try {
-    const email = cleanText(req.body.email, 160).toLowerCase();
-    const password = typeof req.body.password === 'string' ? req.body.password : '';
+    const email = cleanText(
+      req.body.email, 160
+    ).toLowerCase();
+
+    const password =
+      typeof req.body.password === 'string'
+        ? req.body.password
+        : '';
 
     if (!isValidEmail(email) || !password) {
       return res.status(400).json({
@@ -115,7 +151,11 @@ async function login(req, res, next) {
       });
     }
 
-    const [rows] = await pool.query('SELECT * FROM users WHERE email = ?', [email]);
+    const [rows] = await pool.query(
+      'SELECT * FROM users WHERE email = ?',
+      [email]
+    );
+
     if (rows.length === 0) {
       return res.status(401).json({
         success: false,
@@ -124,7 +164,11 @@ async function login(req, res, next) {
     }
 
     const userRow = rows[0];
-    const passwordMatches = await bcrypt.compare(password, userRow.password_hash);
+
+    const passwordMatches = await bcrypt.compare(
+      password, userRow.password_hash
+    );
+
     if (!passwordMatches) {
       return res.status(401).json({
         success: false,
@@ -140,7 +184,19 @@ async function login(req, res, next) {
     }
 
     const user = sanitizeUser(userRow);
+
     await saveSession(req, user.id, user.role);
+
+    // Temporary diagnostic logging
+    console.log('LOGIN SESSION DEBUG', {
+      secure: req.secure,
+      forwardedProto: req.get('x-forwarded-proto'),
+      sessionExists: !!req.session,
+      userIdPresent: !!req.session?.userId,
+      cookieSecure: req.session?.cookie?.secure
+    });
+
+    res.setHeader('Cache-Control', 'no-store');
 
     return res.status(200).json({
       success: true,
@@ -150,35 +206,51 @@ async function login(req, res, next) {
         redirectTo: ROLE_DASHBOARD_MAP[user.role] || '/'
       }
     });
+
   } catch (err) {
     return next(err);
   }
 }
 
+// LOGOUT
 async function logout(req, res, next) {
   try {
     if (!req.session) {
       res.clearCookie('foodbridge.sid');
-      return res.status(200).json({ success: true, message: 'Logged out successfully.' });
+
+      return res.status(200).json({
+        success: true,
+        message: 'Logged out successfully.'
+      });
     }
 
     req.session.destroy((err) => {
       if (err) return next(err);
+
       res.clearCookie('foodbridge.sid');
-      return res.status(200).json({ success: true, message: 'Logged out successfully.' });
+
+      return res.status(200).json({
+        success: true,
+        message: 'Logged out successfully.'
+      });
     });
+
   } catch (err) {
     return next(err);
   }
 }
 
-async function me(req, res) {
+// CURRENT LOGGED-IN USER
+async function me(req, res, next) {
+  res.setHeader('Cache-Control', 'no-store');
+
   if (!req.user) {
     return res.status(401).json({
       success: false,
       message: 'Not authenticated.'
     });
   }
+
   return res.status(200).json({
     success: true,
     data: {
