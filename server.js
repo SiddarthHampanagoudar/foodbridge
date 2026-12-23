@@ -32,6 +32,7 @@ app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 app.use(
   session({
     name: 'foodbridge.sid',
+    proxy: true,
     secret: process.env.SESSION_SECRET || 'foodbridge_dev_secret_change_me',
     store: sessionStore,
     resave: false,
