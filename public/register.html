@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register – FoodBridge</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner" id="navInner">
+      <a href="/" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 21c4.97 0 9-4.03 9-9-4.97 0-9 4.03-9 9z"/>
+            <path d="M12 21c-4.97 0-9-4.03-9-9 4.97 0 9 4.03 9 9z"/>
+            <path d="M12 12V3"/><path d="M8 7l4-4 4 4"/>
+          </svg>
+        </span>
+        <span>FoodBridge</span>
+      </a>
+      <div class="nav-actions" id="navAuthActions">
+        <a href="/login.html" class="btn btn-outline btn-sm">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <div class="auth-card wide" style="text-align:center;">
+      <h1 style="margin-top:0;">Choose Your Registration Type</h1>
+      <p style="color:var(--ink-muted);margin-bottom:28px;">Join FoodBridge as a Food Donor or an NGO collecting surplus food.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Food Donor</h3>
+          <p style="margin-bottom:18px;">Restaurants, hotels, hostels, supermarkets, event organizers, and individuals.</p>
+          <a href="/donor-register.html" class="btn btn-primary" style="width:100%;">Register as Donor</a>
+        </div>
+        <div class="card">
+          <h3>NGO / Trust</h3>
+          <p style="margin-bottom:18px;">Registered non-profits and community kitchens serving people in need.</p>
+          <a href="/ngo-register.html" class="btn btn-outline" style="width:100%;">Register as NGO</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => FoodBridge.initPublicNavbar());</script>
+</body>
+</html>

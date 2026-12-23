@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NGO Registration – FoodBridge</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner" id="navInner">
+      <a href="/" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 21c4.97 0 9-4.03 9-9-4.97 0-9 4.03-9 9z"/>
+            <path d="M12 21c-4.97 0-9-4.03-9-9 4.97 0 9 4.03 9 9z"/>
+            <path d="M12 12V3"/><path d="M8 7l4-4 4 4"/>
+          </svg>
+        </span>
+        <span>FoodBridge</span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+      </button>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/about.html">About Us</a></li>
+        <li><a href="/how-it-works.html">How It Works</a></li>
+        <li><a href="/browse.html">Browse Food</a></li>
+        <li><a href="/contact.html">Contact Us</a></li>
+      </ul>
+      <div class="nav-actions" id="navAuthActions">
+        <a href="/login.html" class="btn btn-outline btn-sm">Login</a>
+        <a href="/donor-register.html" class="btn btn-primary btn-sm">Donor Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <div class="auth-card wide">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px;">
+        <div>
+          <span class="badge badge-blue">NGO / Community Kitchen</span>
+          <h1 style="margin:6px 0 4px;font-size:1.55rem;">Create NGO Account</h1>
+          <p style="margin:0;color:var(--ink-muted);font-size:0.92rem;">For NGOs, shelters, and charitable trusts collecting surplus food for communities.</p>
+        </div>
+        <a href="/donor-register.html" class="btn btn-outline btn-sm">Switch to Donor Registration</a>
+      </div>
+
+      <div id="authError" class="form-error"></div>
+
+      <form id="registerForm" data-role="ngo" class="form-grid">
+        <div class="form-group">
+          <label for="organization_name">NGO / Organization Name <span class="required">*</span></label>
+          <input type="text" id="organization_name" required placeholder="e.g., Hope Care Trust" />
+        </div>
+        <div class="form-group">
+          <label for="full_name">Coordinator Full Name <span class="required">*</span></label>
+          <input type="text" id="full_name" required placeholder="Primary contact person" />
+        </div>
+        <div class="form-group">
+          <label for="ngo_registration_no">NGO Registration No. (if any)</label>
+          <input type="text" id="ngo_registration_no" placeholder="Trust / Society / 12A / Darpan ID" />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number <span class="required">*</span></label>
+          <input type="tel" id="phone" required placeholder="10-digit mobile number" />
+        </div>
+        <div class="form-group">
+          <label for="email">Official Email Address <span class="required">*</span></label>
+          <input type="email" id="email" required placeholder="contact@ngo.org" />
+        </div>
+        <div class="form-group">
+          <label for="password">Password (min 6 chars) <span class="required">*</span></label>
+          <input type="password" id="password" minlength="6" required placeholder="Create strong password" />
+        </div>
+        <div class="form-group full">
+          <label for="address">Office / Shelter Address</label>
+          <input type="text" id="address" placeholder="Street, area, landmark" />
+        </div>
+        <div class="form-group">
+          <label for="city">City / Town <span class="required">*</span></label>
+          <input type="text" id="city" required placeholder="e.g., Vijayapura" />
+        </div>
+        <div class="form-group">
+          <label for="village_town">Village / Locality (if applicable)</label>
+          <input type="text" id="village_town" placeholder="Optional village or locality" />
+        </div>
+        <div class="form-group">
+          <label for="district">District <span class="required">*</span></label>
+          <input type="text" id="district" required placeholder="e.g., Vijayapura" />
+        </div>
+        <div class="form-group">
+          <label for="state">State <span class="required">*</span></label>
+          <input type="text" id="state" required placeholder="e.g., Karnataka" />
+        </div>
+        <div class="form-group">
+          <label for="pin_code">PIN Code <span class="required">*</span></label>
+          <input type="text" id="pin_code" maxlength="6" pattern="\d{6}" required placeholder="6-digit PIN code" />
+        </div>
+        <div class="form-group full" style="margin-top:6px;">
+          <button type="submit" id="registerBtn" class="btn btn-primary btn-lg">Register as NGO</button>
+        </div>
+      </form>
+
+      <p style="margin:18px 0 0;font-size:0.9rem;color:var(--ink-muted);text-align:center;">
+        Already registered? <a href="/login.html" style="color:var(--primary);font-weight:700;">Log in here</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

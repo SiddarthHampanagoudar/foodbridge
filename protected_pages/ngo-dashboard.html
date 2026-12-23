@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NGO Dashboard – FoodBridge</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+<body>
+  <div class="dash-layout">
+    <aside class="sidebar" id="sidebar">
+      <a href="/" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 21c4.97 0 9-4.03 9-9-4.97 0-9 4.03-9 9z"/>
+            <path d="M12 21c-4.97 0-9-4.03-9-9 4.97 0 9 4.03 9 9z"/>
+            <path d="M12 12V3"/>
+          </svg>
+        </span>
+        <span>FoodBridge</span>
+      </a>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="sidebar-btn active" data-tab="browseTab">Browse Available Food</button>
+        <button type="button" class="sidebar-btn" data-tab="myRequestsTab">My Requests &amp; Pickups</button>
+        <button type="button" class="sidebar-btn" data-tab="acceptedTab">Accepted Donations</button>
+        <button type="button" class="sidebar-btn" data-tab="completedTab">Completed History</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-pill">
+          <strong id="sidebarUserName">Loading...</strong>
+          <span id="sidebarUserMeta">NGO Account</span>
+        </div>
+        <button type="button" id="logoutBtn" class="btn btn-outline btn-sm" style="width:100%;">Logout</button>
+      </div>
+    </aside>
+
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button type="button" class="btn btn-outline btn-sm mobile-menu-btn" id="mobileMenuBtn">Menu</button>
+          <div>
+            <h1 id="welcomeHeading">Welcome, NGO</h1>
+            <p id="ngoLocationSub">Search surplus food across India and manage your pickups.</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="filterMyLocationBtn">Filter by My Location</button>
+      </header>
+
+      <main class="dash-content">
+        <section class="stats-grid">
+          <div class="stat-card accent"><span>Available Food Listings</span><strong id="statAvailableFood">0</strong></div>
+          <div class="stat-card"><span>Total Requests Sent</span><strong id="statTotalRequests">0</strong></div>
+          <div class="stat-card"><span>Accepted / In Progress</span><strong id="statAcceptedRequests">0</strong></div>
+          <div class="stat-card"><span>Completed Pickups</span><strong id="statCompletedPickups">0</strong></div>
+        </section>
+
+        <!-- Tab 1: Browse Available Food -->
+        <section class="tab-section active" id="browseTab">
+          <div class="dash-panel">
+            <div class="panel-header">
+              <h2>Search Available Food Donations</h2>
+              <button type="button" class="btn btn-outline btn-sm" id="resetSearchBtn">Reset Filters</button>
+            </div>
+            <form id="ngoSearchForm" class="filter-grid" style="margin-bottom:20px;">
+              <div class="form-group">
+                <label for="searchFood">Food Name</label>
+                <input type="text" id="searchFood" placeholder="e.g., Pulao, Rice, Bread" />
+              </div>
+              <div class="form-group">
+                <label for="searchCategory">Category</label>
+                <select id="searchCategory">
+                  <option value="">All Categories</option>
+                  <option value="Cooked Meals">Cooked Meals</option>
+                  <option value="Fresh Produce">Fresh Produce</option>
+                  <option value="Bakery & Bread">Bakery &amp; Bread</option>
+                  <option value="Dairy & Beverages">Dairy &amp; Beverages</option>
+                  <option value="Packaged & Dry Goods">Packaged &amp; Dry Goods</option>
+                  <option value="Sweets & Desserts">Sweets &amp; Desserts</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="searchCity">City / Village / Town</label>
+                <input type="text" id="searchCity" placeholder="e.g., Nalatwad, Vijayapura" />
+              </div>
+              <div class="form-group">
+                <label for="searchDistrict">District</label>
+                <input type="text" id="searchDistrict" placeholder="e.g., Vijayapura" />
+              </div>
+              <div class="form-group">
+                <label for="searchState">State</label>
+                <input type="text" id="searchState" placeholder="e.g., Karnataka" />
+              </div>
+              <div class="form-group">
+                <label for="searchPin">PIN Code</label>
+                <input type="text" id="searchPin" maxlength="6" placeholder="6-digit PIN" />
+              </div>
+              <div class="form-group" style="justify-content:flex-end;">
+                <button type="submit" class="btn btn-primary">Search Donations</button>
+              </div>
+            </form>
+            <div id="availableFoodGrid" class="grid-3"></div>
+          </div>
+        </section>
+
+        <!-- Tab 2: My Requests -->
+        <section class="tab-section" id="myRequestsTab">
+          <div class="dash-panel">
+            <div class="panel-header">
+              <h2>My Food Requests</h2>
+              <button type="button" class="btn btn-outline btn-sm" id="refreshNgoBtn">Refresh</button>
+            </div>
+            <div id="myRequestsContainer"></div>
+          </div>
+        </section>
+
+        <!-- Tab 3: Accepted Donations & Pickup Updates -->
+        <section class="tab-section" id="acceptedTab">
+          <div class="dash-panel">
+            <div class="panel-header">
+              <h2>Accepted Donations &amp; Pickup Progress</h2>
+            </div>
+            <div id="acceptedContainer"></div>
+          </div>
+        </section>
+
+        <!-- Tab 4: Completed History -->
+        <section class="tab-section" id="completedTab">
+          <div class="dash-panel">
+            <div class="panel-header">
+              <h2>Completed Pickup History</h2>
+            </div>
+            <div id="completedContainer"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Full Donation Details Modal -->
+  <div class="modal-backdrop" id="donationDetailModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="ngoDetailTitle">Donation Details</h3>
+        <button type="button" class="modal-close" id="closeNgoDetailModal">&times;</button>
+      </div>
+      <div class="modal-body" id="ngoDetailBody"></div>
+      <div class="modal-footer" id="ngoDetailFooter"></div>
+    </div>
+  </div>
+
+  <!-- Request Food Modal -->
+  <div class="modal-backdrop" id="requestFoodModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Request Surplus Food</h3>
+        <button type="button" class="modal-close" id="closeRequestModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="requestFormError" class="form-error"></div>
+        <p id="requestFoodSummary" style="margin-top:0;font-weight:600;"></p>
+        <form id="requestFoodForm" class="form-grid" style="grid-template-columns:1fr;">
+          <input type="hidden" id="req_donation_id" />
+          <div class="form-group">
+            <label for="req_quantity">Required Quantity * <span id="reqMaxHint" style="font-weight:400;color:var(--ink-muted);"></span></label>
+            <input type="number" id="req_quantity" step="0.01" min="0.1" required />
+          </div>
+          <div class="form-group">
+            <label for="req_message">Message to Donor (pickup plan / headcount)</label>
+            <textarea id="req_message" placeholder="e.g., Our volunteer van can collect within 1 hour for 40 shelter residents."></textarea>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:10px;">
+            <button type="button" class="btn btn-ghost" id="cancelRequestBtn">Cancel</button>
+            <button type="submit" id="submitRequestBtn" class="btn btn-primary">Send Food Request</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pickup Progress Modal -->
+  <div class="modal-backdrop" id="pickupUpdateModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="pickupModalTitle">Update Pickup Progress</h3>
+        <button type="button" class="modal-close" id="closePickupModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="pickupUpdateForm" class="form-grid" style="grid-template-columns:1fr;">
+          <input type="hidden" id="pickup_req_id" />
+          <input type="hidden" id="pickup_next_status" />
+          <div class="form-group">
+            <label for="pickup_person_name">Volunteer / Pickup Person Name</label>
+            <input type="text" id="pickup_person_name" placeholder="Optional" />
+          </div>
+          <div class="form-group">
+            <label for="pickup_person_phone">Volunteer Phone</label>
+            <input type="tel" id="pickup_person_phone" placeholder="Optional" />
+          </div>
+          <div class="form-group">
+            <label for="pickup_notes">Pickup Notes</label>
+            <textarea id="pickup_notes" placeholder="Optional handover notes"></textarea>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:10px;">
+            <button type="button" class="btn btn-ghost" id="cancelPickupBtn">Cancel</button>
+            <button type="submit" id="savePickupBtn" class="btn btn-primary">Confirm Update</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/ngo.js"></script>
+</body>
+</html>

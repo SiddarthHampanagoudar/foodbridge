@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login – FoodBridge</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner" id="navInner">
+      <a href="/" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 21c4.97 0 9-4.03 9-9-4.97 0-9 4.03-9 9z"/>
+            <path d="M12 21c-4.97 0-9-4.03-9-9 4.97 0 9 4.03 9 9z"/>
+            <path d="M12 12V3"/><path d="M8 7l4-4 4 4"/>
+          </svg>
+        </span>
+        <span>FoodBridge</span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+      </button>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/about.html">About Us</a></li>
+        <li><a href="/how-it-works.html">How It Works</a></li>
+        <li><a href="/browse.html">Browse Food</a></li>
+        <li><a href="/contact.html">Contact Us</a></li>
+      </ul>
+      <div class="nav-actions" id="navAuthActions">
+        <a href="/donor-register.html" class="btn btn-outline btn-sm">Donor Sign Up</a>
+        <a href="/ngo-register.html" class="btn btn-primary btn-sm">NGO Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <div class="auth-card">
+      <h1 style="margin:0 0 6px;font-size:1.6rem;">Welcome Back</h1>
+      <p style="margin:0 0 22px;color:var(--ink-muted);">Log in to access your Donor, NGO, or Admin dashboard.</p>
+
+      <div id="authError" class="form-error"></div>
+
+      <form id="loginForm" class="form-grid" style="grid-template-columns:1fr;">
+        <div class="form-group">
+          <label for="loginEmail">Email Address <span class="required">*</span></label>
+          <input type="email" id="loginEmail" autocomplete="email" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password <span class="required">*</span></label>
+          <input type="password" id="loginPassword" autocomplete="current-password" required placeholder="Enter your password" />
+        </div>
+        <div class="form-group">
+          <button type="submit" id="loginBtn" class="btn btn-primary btn-lg">Log In</button>
+        </div>
+      </form>
+
+      <p style="margin:20px 0 0;font-size:0.9rem;color:var(--ink-muted);text-align:center;">
+        New to FoodBridge?
+        <a href="/donor-register.html" style="color:var(--primary);font-weight:700;">Register as Donor</a>
+        &middot;
+        <a href="/ngo-register.html" style="color:var(--primary);font-weight:700;">Register as NGO</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

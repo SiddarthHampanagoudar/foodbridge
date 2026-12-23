@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodBridge – Smart Food Waste Redistribution Platform</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner" id="navInner">
+      <a href="/" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 21c4.97 0 9-4.03 9-9-4.97 0-9 4.03-9 9z"/>
+            <path d="M12 21c-4.97 0-9-4.03-9-9 4.97 0 9 4.03 9 9z"/>
+            <path d="M12 12V3"/>
+            <path d="M8 7l4-4 4 4"/>
+          </svg>
+        </span>
+        <span>FoodBridge</span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+      </button>
+
+      <ul class="nav-links">
+        <li><a href="/" class="active">Home</a></li>
+        <li><a href="/about.html">About Us</a></li>
+        <li><a href="/how-it-works.html">How It Works</a></li>
+        <li><a href="/browse.html">Browse Food</a></li>
+        <li><a href="/contact.html">Contact Us</a></li>
+      </ul>
+
+      <div class="nav-actions" id="navAuthActions">
+        <a href="/login.html" class="btn btn-outline btn-sm">Login</a>
+        <a href="/donor-register.html" class="btn btn-primary btn-sm">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">India-Wide Food Sustainability Network</span>
+          <h1>Turn Surplus Food into <span>Nourishment</span>, Not Waste.</h1>
+          <p>
+            FoodBridge connects restaurants, hotels, hostels, supermarkets, event organizers, and individuals
+            with verified NGOs across India’s cities, towns, and villages—ensuring edible surplus reaches
+            communities in need safely and on time.
+          </p>
+          <div class="hero-cta">
+            <a href="/donor-register.html" class="btn btn-primary btn-lg">Donate Food</a>
+            <a href="/browse.html" class="btn btn-outline btn-lg">Find Food</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <div>
+              <h3 style="margin:0;">Live Platform Impact</h3>
+              <span style="font-size:0.84rem;color:var(--ink-subtle);">Real-time figures from MySQL</span>
+            </div>
+            <span class="badge badge-green">Live</span>
+          </div>
+          <div class="hero-mini-grid">
+            <div class="mini-stat">
+              <strong id="statAvailable">-</strong>
+              <span>Active Listings</span>
+            </div>
+            <div class="mini-stat">
+              <strong id="statCompleted">-</strong>
+              <span>Completed Pickups</span>
+            </div>
+            <div class="mini-stat">
+              <strong id="statRedistributed">-</strong>
+              <span>Units Redistributed</span>
+            </div>
+            <div class="mini-stat">
+              <strong id="statCities">-</strong>
+              <span>Cities &amp; Towns</span>
+            </div>
+          </div>
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:0.88rem;color:var(--ink-muted);">
+            <span>Registered Donors: <strong id="statDonors">-</strong></span>
+            <span>Partner NGOs: <strong id="statNgos">-</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>How FoodBridge Works</h2>
+          <p>A transparent, structured workflow from surplus listing to verified NGO delivery.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+            </div>
+            <h3>1. Post Surplus Food</h3>
+            <p>Donors add food details, quantity, preparation and expiry times, and pickup location across any Indian city, village, district, or PIN code.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+              </svg>
+            </div>
+            <h3>2. NGO Searches &amp; Requests</h3>
+            <p>Registered NGOs filter listings by food category, city, district, state, or PIN code and request the exact quantity they can distribute.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 6L9 17l-5-5"/>
+              </svg>
+            </div>
+            <h3>3. Accept, Pickup &amp; Complete</h3>
+            <p>Donors approve requests, mark food ready for pickup, and both sides track pickup progress until completion is recorded.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Available Donations -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Featured Available Food Donations</h2>
+          <p>Fresh surplus listings currently open for NGO requests across India.</p>
+        </div>
+        <div id="featuredGrid" class="grid-3">
+          <div class="loader-wrap" style="grid-column:1/-1;">
+            <div class="spinner"></div>
+            <span>Loading available donations...</span>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:32px;">
+          <a href="/browse.html" class="btn btn-outline">Browse All Available Donations</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Benefits of Smart Food Redistribution</h2>
+          <p>Creating measurable environmental, community, and operational impact.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <h3>Zero Double-Allocation</h3>
+            <p>Database transactions prevent the same food quantity from being promised to multiple NGOs simultaneously.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <h3>Works Across All of India</h3>
+            <p>Flexible search by village, town, city, district, state, and 6-digit PIN code—not locked to metro areas.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 20V10M18 20V4M6 20v-4"/>
+              </svg>
+            </div>
+            <h3>Reduce Landfill Emissions</h3>
+            <p>Diverting edible surplus away from landfills cuts methane emissions while nourishing underserved communities.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>FoodBridge</h4>
+          <p style="font-size:0.9rem;color:#94a3b8;margin:0;">
+            Smart Food Waste Redistribution Platform bridging food donors and NGOs across India.
+          </p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/how-it-works.html">How It Works</a></li>
+            <li><a href="/browse.html">Browse Food</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Join Platform</h4>
+          <ul>
+            <li><a href="/donor-register.html">Register as Donor</a></li>
+            <li><a href="/ngo-register.html">Register as NGO</a></li>
+            <li><a href="/login.html">Account Login</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li>support@foodbridge.org</li>
+            <li>+91 80 4123 7890</li>
+            <li><a href="/contact.html">Send a Message</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 FoodBridge Platform. Built with Node.js, Express &amp; MySQL.</span>
+        <span>Zero Food Waste Initiative</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      await FoodBridge.initPublicNavbar();
+
+      // Fetch live impact stats
+      try {
+        const res = await FoodBridge.apiFetch('/api/public/stats');
+        const s = res.data.stats;
+        document.getElementById('statAvailable').textContent = s.availableDonations;
+        document.getElementById('statCompleted').textContent = s.completedDonations;
+        document.getElementById('statRedistributed').textContent = s.totalFoodRedistributed;
+        document.getElementById('statCities').textContent = s.citiesCovered;
+        document.getElementById('statDonors').textContent = s.totalDonors;
+        document.getElementById('statNgos').textContent = s.totalNgos;
+      } catch {
+        ['statAvailable', 'statCompleted', 'statRedistributed', 'statCities', 'statDonors', 'statNgos'].forEach(
+          (id) => (document.getElementById(id).textContent = '0')
+        );
+      }
+
+      // Fetch featured donations
+      const grid = document.getElementById('featuredGrid');
+      try {
+        const res = await FoodBridge.apiFetch('/api/public/featured-donations');
+        const donations = res.data.donations;
+        if (!donations.length) {
+          grid.innerHTML = `
+            <div class="empty-state" style="grid-column:1/-1;">
+              <h3>No Surplus Donations Available Right Now</h3>
+              <p>Be the first donor to post surplus food in your city, town, or village.</p>
+              <a href="/donor-register.html" class="btn btn-primary" style="margin-top:12px;">Donate Food</a>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = donations
+          .map((d) => {
+            const imgHtml = d.image_path
+              ? `<img src="${FoodBridge.escapeHtml(d.image_path)}" alt="${FoodBridge.escapeHtml(d.food_name)}" />`
+              : `<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11h18M5 11v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
+            return `
+              <article class="donation-card">
+                <div class="donation-thumb">${imgHtml}</div>
+                <div class="donation-body">
+                  <div class="donation-meta">
+                    <span class="badge badge-green">${FoodBridge.escapeHtml(d.category)}</span>
+                    <span class="badge badge-blue">${FoodBridge.escapeHtml(d.quantity_available)} ${FoodBridge.escapeHtml(d.quantity_unit)} left</span>
+                  </div>
+                  <h3 class="donation-title">${FoodBridge.escapeHtml(d.food_name)}</h3>
+                  <ul class="donation-info-list">
+                    <li><strong>Donor:</strong> ${FoodBridge.escapeHtml(d.donor_name)}</li>
+                    <li><strong>Location:</strong> ${FoodBridge.escapeHtml(FoodBridge.formatLocation(d))}</li>
+                    <li><strong>Expires:</strong> ${FoodBridge.escapeHtml(FoodBridge.formatDateTime(d.expires_at))}</li>
+                  </ul>
+                  <div class="donation-actions">
+                    <a href="/browse.html" class="btn btn-outline btn-sm" style="width:100%;">View on Browse Page</a>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      } catch (err) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><p>${FoodBridge.escapeHtml(err.message)}</p></div>`;
+      }
+    });
+  </script>
+</body>
+</html>
